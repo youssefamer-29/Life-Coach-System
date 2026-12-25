@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <title>Princess Weza's World</title>
-<meta name="claude:search" content="A princess-themed care app and pill tracker with clouds, stars and a unicorn. Tap each pill when you take it, collect stars, count water, note your mood and look back on a calendar. A second tab is a small 2D garden where you walk a talking unicorn around flowers that grow from finished days. A third tab keeps sleep, walking, blood sugar, weight, lab results, periods, doctor visits, a weekly letter and a summary for the doctor.">
+<meta name="claude:search" content="A princess-themed care app and pill tracker with clouds, stars and a unicorn. Tap each pill when you take it, collect stars, count water, note your mood and look back on a calendar. A second tab is a small 2D garden where you walk a talking unicorn around flowers that grow from finished days. A prayer tab shows the five daily prayers with their times in Egyptian cities, and seven full days make a golden week. A health tab keeps sleep, walking, blood sugar, weight, lab results, periods, doctor visits, a weekly letter and a summary for the doctor.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a2d6b;--soft:#7d649b;--card:#ffffffe8;--pink:#ff7eb6;--lav:#b79cff;--mint:#c9f4e1;--sky1:#c9e4ff;--sky2:#ffd9ee;--sky3:#fff3d6}
@@ -208,6 +208,7 @@ body.g main>*:not(#garden){display:none}
 #grow{text-align:center;margin-top:12px}
 #tabs{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(94vw,430px);display:flex;gap:6px;padding:6px;border-radius:30px;background:#fff;box-shadow:0 6px 24px #6b3f9a55}
 #tabs button{flex:1;border:0;background:none;border-radius:24px;min-height:48px;font-weight:600;font-size:16px}
+#tabs button{font-size:14px;line-height:1.2;padding:5px 2px}#tabs i{display:block;font-style:normal;font-size:20px}
 #tabs [aria-pressed=true]{background:var(--lav);color:#2e1650}
 .night #tabs{background:#3d2d6e}
 .flut{animation:flut 5s ease-in-out infinite}@keyframes flut{50%{transform:translate(26px,-22px)}}
@@ -249,6 +250,41 @@ body.h main>*:not(#health){display:none}
 .plot{margin-top:12px}.plot svg{width:100%;height:auto;display:block;overflow:visible}.plot text{font-size:12px;fill:var(--soft)}
 .plot .ln{stroke:#8a4bbf}.plot .dt{fill:#8a4bbf;stroke:#fff;stroke-width:2}.night .plot .ln{stroke:#c79bff}.night .plot .dt{fill:#c79bff;stroke:#2e2157}
 </style>
+<style>
+#prayer{display:none;padding-top:18px}
+body.p #prayer{display:block}
+body.p main>*:not(#prayer){display:none}
+#prayer>h2{font-family:Pacifico,cursive;font-weight:400;font-size:30px;text-align:center;color:#8a4bbf;margin:0}
+.night #prayer>h2{color:#ffc4e4}
+#mosque{border-radius:28px;overflow:hidden;margin-top:12px;position:relative;color:#fff;box-shadow:0 8px 24px #9b6fc52b}
+#mosque svg{display:block;width:100%;height:auto}
+#nextP{position:absolute;left:0;right:0;top:7px;line-height:1.25;text-align:center;text-shadow:0 1px 6px #2a1650}
+#nextP b{display:block;font-size:26px;font-weight:600}
+#pDays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+#pDays button{border:2px solid transparent;border-radius:16px;background:var(--card);min-height:58px;font-size:13px;padding:4px 0}
+#pDays button b{display:block;font-size:16px;font-weight:600}
+#pDays .gold{background:#ffe08a;color:#4a3208}#pDays [aria-pressed=true]{border-color:#8a4bbf}.night #pDays [aria-pressed=true]{border-color:#ffc4e4}
+#fards .pill{margin:10px 0 0}#fards .pill.now{border-color:#ffc23d}
+#lamps{display:flex;justify-content:space-between;margin:10px 0 4px}#lamps svg{width:12%;height:auto;opacity:.28}#lamps svg.on{opacity:1}
+#excuse{border:0;border-radius:18px;min-height:44px;padding:8px 16px;font-weight:600;background:var(--lav);color:#2e1650;margin-top:8px}
+#city{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--lav);border-radius:14px;padding:6px 10px}.night #city{background:#3d2d6e}
+</style>
+<section id="prayer">
+<h2>My Prayers</h2>
+<div id="mosque"><svg viewBox="0 0 360 190" aria-hidden="true"><defs><linearGradient id="pmS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a78"/><stop offset=".6" stop-color="#8a5fc0"/><stop offset="1" stop-color="#ffb3c8"/></linearGradient></defs>
+<rect width="360" height="190" fill="url(#pmS)"/><g fill="#fff"><circle cx="30" cy="30" r="1.6"/><circle cx="70" cy="70" r="1.2"/><circle cx="105" cy="22" r="1.2"/><circle cx="265" cy="80" r="1.4"/><circle cx="250" cy="24" r="1.2"/><circle cx="345" cy="66" r="1.6"/></g>
+<path d="M322 18a17 17 0 1 0 12 28a14 14 0 1 1-12-28z" fill="#ffe08a"/>
+<g fill="#2e1c5e"><path d="M130 190V148Q130 112 180 100Q230 112 230 148V190z"/><rect x="100" y="150" width="160" height="40"/><rect x="82" y="92" width="14" height="98"/><path d="M80 94L89 72L98 94z"/><rect x="264" y="92" width="14" height="98"/><path d="M262 94L271 72L280 94z"/><path d="M0 190V172H40V162H70V190zM290 190V166H322V174H360V190z"/></g><path d="M180 100V90" stroke="#ffe08a" stroke-width="2"/><path d="M181 79a6 6 0 1 0 4 10a5 5 0 1 1-4-10z" fill="#ffe08a"/>
+<g fill="#ffd98a"><path d="M170 190V172Q170 162 180 158Q190 162 190 172V190zM116 178v-10q0-5 5-7q5 2 5 7v10zM234 178v-10q0-5 5-7q5 2 5 7v10z"/><circle cx="89" cy="110" r="2.6"/><circle cx="271" cy="110" r="2.6"/></g></svg>
+<div id="nextP" role="status"></div></div>
+<div id="pDays" role="group" aria-label="Choose a day"></div>
+<div id="fards"></div>
+<p class="fine" id="pHint" style="text-align:center;margin-top:10px"></p>
+<section class="box"><h2>🌟 Golden week</h2><div id="lamps" aria-hidden="true"></div><p id="goldT"></p>
+<p class="fine">Pray all five for 7 days in a row to win 200 XP and 30 stars. Each prayer gives 5 XP, and all five in a day give 10 more.</p></section>
+<section class="box"><h2>🌸 Excused day</h2><p class="fine">For the days you don't pray, such as your period. Your golden week waits for you and nothing is lost.</p><button id="excuse"></button></section>
+<section class="box"><label for="city" style="font-weight:600">📍 My city </label><select id="city"></select><p class="fine" id="cityN"></p></section>
+</section>
 <section id="health">
 <h2>My Health</h2>
 <section class="box" id="letter"><h2>💌 A letter from your unicorn</h2><div id="letterT"></div></section>
@@ -285,7 +321,7 @@ body.h main>*:not(#health){display:none}
 <p class="fine" style="text-align:center;margin-top:16px">This page keeps notes and cheers you on. It can't diagnose you or replace your doctor. If you feel very unwell, get medical help.</p>
 </section>
 </main>
-<nav id="tabs" aria-label="Pages"><button id="tabA" aria-pressed="true">💊 Today</button><button id="tabB" aria-pressed="false">🦄 Garden</button><button id="tabC" aria-pressed="false">💗 Health</button></nav>
+<nav id="tabs" aria-label="Pages"><button id="tabA" aria-pressed="true"><i>💊</i>Today</button><button id="tabD" aria-pressed="false"><i>🕌</i>Prayer</button><button id="tabB" aria-pressed="false"><i>🦄</i>Garden</button><button id="tabC" aria-pressed="false"><i>💗</i>Health</button></nav>
 <style>
 #toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,300%);visibility:hidden;background:#fff;border:3px solid var(--pink);border-radius:24px;padding:14px 20px;width:min(90vw,420px);text-align:center;font-size:18px;z-index:5;transition:.4s}
 #toast.show{transform:translate(-50%,0);visibility:visible}
@@ -365,13 +401,22 @@ function edit(fn){
   if(after===before&&lv>lvBefore)setTimeout(()=>{toast('Level '+lv+'! Your unicorn has a new mane 🦄✨');sparks(innerWidth/2,innerHeight/2,20)},900);
   if(after>before)setTimeout(()=>{toast('New rank: '+RANKS[after][1]+' '+RANKS[after][0]+'! Go see how your unicorn grew 🎉');sparks(innerWidth/2,innerHeight/2,30)},900);
 }
+const FARDS=[['fajr','Fajr','الفجر','🌅'],['zuhr','Zuhr','الظهر','☀️'],['asr','Asr','العصر','🌤️'],['maghrib','Maghrib','المغرب','🌇'],['isha','Isha','العشاء','🌙']];
+const prayed=d=>FARDS.filter(f=>d.pray?.[f[0]]).length;
+// a golden week is 7 full days in a row; excused days are skipped, today only counts once it is full
+function golden(){
+  const ks=Object.keys(S.days).filter(k=>prayed(S.days[k])).sort();if(!ks.length)return{weeks:0,run:0};
+  let run=0,weeks=0;const d=new Date(ks[0]+'T12:00');
+  for(let k=key(d);k<=today;d.setDate(d.getDate()+1),k=key(d)){const r=S.days[k]||{};if(prayed(r)===5){if(++run===7){weeks++;run=0}}else if(!r.excused&&k!==today)run=0}
+  return{weeks,run};
+}
 const RANKS=[['Baby Girl','🍼',0],['Cute Girl','🎀',1500],['Weza','🦄',5000],['Princess','👑',12000],['Queen','💎',25000]];
 const REWARDS=[['A love letter 💌',100],['Movie night, you choose 🎬',250],['A bouquet of flowers 💐',450],['A day out together 🌷',800],['A surprise gift 🎁',1500]];
 // 10 XP per tick, 5 per glass of water, 20 for a finished day
-const xp=()=>Object.values(S.days).reduce((a,d)=>a+10*Object.keys(d.doses||{}).length+5*Math.min(10,d.water||0)+(d.walk>=30?10:0)+(isFull(d)?20:0),0);
+const xp=()=>Object.values(S.days).reduce((a,d)=>a+10*Object.keys(d.doses||{}).length+5*Math.min(10,d.water||0)+(d.walk>=30?10:0)+(isFull(d)?20:0)+5*prayed(d)+(prayed(d)===5?10:0),0)+200*golden().weeks;
 const levelAt=x=>1+Math.floor(x/500);
 const rankAt=x=>RANKS.reduce((a,r,i)=>x>=r[2]?i:a,0);
-const balance=()=>Math.max(0,Object.values(S.days).reduce((a,d)=>a+Object.keys(d.doses||{}).length,0)-(S.settings.redeemed||[]).reduce((a,r)=>a+r.cost,0));
+const balance=()=>Math.max(0,Object.values(S.days).reduce((a,d)=>a+Object.keys(d.doses||{}).length,0)-(S.settings.redeemed||[]).reduce((a,r)=>a+r.cost,0)+30*golden().weeks);
 let asking=null;
 function game(){
   const x=xp(),i=rankAt(x),r=RANKS[i],nx=RANKS[i+1];
@@ -381,7 +426,7 @@ function game(){
   const l=$('ladder');l.textContent='';
   RANKS.forEach((k,n)=>{const e=el('span',n<=i?'on':'');e.append(el('b',null,k[1]),k[0]);l.append(e)});
   const bal=balance(),shop=$('shop');shop.textContent='';
-  $('bal').textContent='You have ⭐ '+bal+'. Each tick earns one star.';
+  $('bal').textContent='You have ⭐ '+bal+'. Each tick earns one star, and a golden prayer week gives 30.';
   [...REWARDS,...(S.settings.rewards||[])].forEach(([name,cost],n)=>{
     const row=el('div','rw'),b=el('button',null,asking===n?'Sure?':'⭐ '+cost);
     b.disabled=bal<cost;b.setAttribute('aria-label','Redeem '+name+' for '+cost+' stars');
@@ -461,6 +506,7 @@ function render(){
   meals();
   calendar();
   health();
+  pray();
 }
 const one=v=>Math.round(v*10)/10;
 // Food list for phones without Claude: names | serving | grams | protein | carbs | fat (approximate)
@@ -657,7 +703,7 @@ function calendar(){
       const d=rec(k);
       const list=PILLS.filter(p=>d.doses[p.id]).map(p=>'✓ '+p.n+' at '+d.doses[p.id]);
       const food=MEALS.filter(m=>d.meals?.[m[0]]).map(m=>m[1]+': '+d.meals[m[0]].text);
-      $('info').textContent=(food.length?food.join('\n')+'\n':'')+k+'\n'+(list.join('\n')||'Nothing ticked')+'\n💧 '+d.water+' cups'+(d.sleep?' · 😴 '+d.sleep+' h':'')+(d.walk?' · 🚶‍♀️ '+d.walk+' min':'')+(d.mood!=null?' · '+MOODS[d.mood][0]+' '+MOODS[d.mood][1]:'');
+      $('info').textContent=(food.length?food.join('\n')+'\n':'')+k+'\n'+(list.join('\n')||'Nothing ticked')+'\n💧 '+d.water+' cups'+(d.sleep?' · 😴 '+d.sleep+' h':'')+(d.walk?' · 🚶‍♀️ '+d.walk+' min':'')+(prayed(d)?' · 🕌 '+prayed(d)+' of 5':'')+(d.mood!=null?' · '+MOODS[d.mood][0]+' '+MOODS[d.mood][1]:'');
     };
     c.append(b);
   }
@@ -740,7 +786,7 @@ function letter(){
   const bits=[];
   if(sl)bits.push('You slept about '+one(sl)+' hours a night'+(sp&&sl-sp>=.5?', more than the week before':'')+'.');
   if(wk)bits.push('You walked '+wk+' minutes'+(wp&&wk>wp?', '+(wk-wp)+' more than the week before':'')+'.');
-  bits.push('You drank about '+one(wa)+' cups of water a day.');say(bits.join(' '));
+  bits.push('You drank about '+one(wa)+' cups of water a day.');const pr=w.reduce((a,k)=>a+prayed(rec(k)),0);if(pr)bits.push('You prayed '+pr+' of your fards. May Allah accept them. 🤲');say(bits.join(' '));
   if(low>=3)say('You felt tired or unwell on '+low+' days. Please be soft with yourself, and tell your doctor if it goes on. 💗');
   say('One small idea for this week: '+(sl&&sl<7?'go to bed 20 minutes earlier. 🌙':wk<150?'take one more short walk, maybe with someone you love. 🚶‍♀️':wa<7?'keep a cup of water next to you. 💧':'change nothing. You are doing beautifully. ✨'));
   say('Love, your unicorn 🦄');
@@ -804,6 +850,61 @@ $('quA').onclick=()=>{const q=$('quV').value.trim();if(!q)return toast('Write yo
 $('smT').oninput=()=>sumEdited=true;
 $('smR').onclick=()=>{sumEdited=false;health();$('smN').textContent='Made again from your records.'};
 $('smC').onclick=()=>{const m=()=>{$('smT').select();$('smN').textContent='Select the text above and copy it.'};try{navigator.clipboard.writeText($('smT').value).then(()=>$('smN').textContent='Copied 💗',m)}catch(e){m()}};
+const CITIES={Cairo:[30.044,31.236],Giza:[30.013,31.209],Alexandria:[31.200,29.919],'Port Said':[31.265,32.302],Ismailia:[30.604,32.272],Suez:[29.967,32.550],Mansoura:[31.041,31.379],Tanta:[30.787,31.000],Zagazig:[30.588,31.502],Damietta:[31.417,31.814],Fayoum:[29.308,30.843],Minya:[28.110,30.750],Assiut:[27.181,31.184],Sohag:[26.557,31.695],Qena:[26.164,32.727],Luxor:[25.687,32.640],Aswan:[24.089,32.899],Hurghada:[27.258,33.812],'Sharm El Sheikh':[27.916,34.330],'Marsa Matruh':[31.353,27.237]};
+// Egyptian General Authority of Survey method: Fajr 19.5 degrees, Isha 17.5, Asr at one shadow length
+function prayTimes(k){
+  const [la,ln]=CITIES[S.settings.city]||CITIES.Cairo,R=Math.PI/180,sin=x=>Math.sin(x*R),cos=x=>Math.cos(x*R),tz=-noon(k).getTimezoneOffset()/60;
+  const [Y,M,D]=k.split('-').map(Number),d0=Date.UTC(Y,M-1,D)/864e5-10957.5;
+  const at=(h,ang,side)=>{
+    for(let i=0;i<2;i++){
+      const d=d0+(h-tz)/24,g=357.529+.98560028*d,q=280.459+.98564736*d,L=q+1.915*sin(g)+.02*sin(2*g),e=23.439-3.6e-7*d;
+      const ra=Math.atan2(cos(e)*sin(L),cos(L))/R/15,dec=Math.asin(sin(e)*sin(L))/R,eq=((q/15-ra)%24+36)%24-12,mid=12+tz-ln/15-eq;
+      if(!side){h=mid;continue}
+      const a=ang==='asr'?-Math.atan(1/(1+Math.tan(Math.abs(la-dec)*R)))/R:ang;
+      h=mid+side*Math.acos((-sin(a)-sin(dec)*sin(la))/(cos(dec)*cos(la)))/R/15;
+    }
+    return h;
+  };
+  return{fajr:at(5,19.5,-1),sun:at(6,.833,-1),zuhr:at(12,0,0),asr:at(15,'asr',1),maghrib:at(18,.833,1),isha:at(19,17.5,1)};
+}
+const hm=h=>{const m=Math.round(h*60);return new Date(2020,0,1,Math.floor(m/60),m%60).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+const inEgypt=()=>[-120,-180].includes(new Date().getTimezoneOffset());
+let prayDay=today;
+function pray(){
+  if(prayDay>today||gap(prayDay,today)>6)prayDay=today;
+  const now=new Date(),h=now.getHours()+now.getMinutes()/60,ok=inEgypt(),T=prayTimes(today),r=rec(prayDay),isT=prayDay===today,np=$('nextP');
+  const nx=FARDS.find(f=>T[f[0]]>h),cur=[...FARDS].reverse().find(f=>T[f[0]]<=h);np.textContent='';
+  if(ok){const f=nx||FARDS[0],t=nx?T[f[0]]:prayTimes(key(back(now,-1))).fajr+24,m=Math.max(1,Math.round((t-h)*60));np.append('Next prayer',el('b',null,f[1]+' '+hm(t%24)),'in '+(m>=60?Math.floor(m/60)+' h ':'')+m%60+' min')}
+  else np.append(el('b',null,'🤲'),'Follow the azan where you are');
+  const box=$('pDays');box.textContent='';
+  lastDays(0,7).forEach(k=>{const d=rec(k),n=prayed(d),b=el('button',n===5?'gold':'',k===today?'Today':noon(k).toLocaleDateString('en-US',{weekday:'short'}));b.append(el('b',null,n===5?'⭐':d.excused?'🌸':n+'/5'));b.setAttribute('aria-pressed',k===prayDay);b.setAttribute('aria-label',nice(k)+', '+(d.excused?'excused':n+' of 5 prayers'));b.onclick=()=>{prayDay=k;pray()};box.append(b)});
+  const D=isT?T:prayTimes(prayDay),list=$('fards');list.textContent='';
+  FARDS.forEach(f=>{
+    const t=r.pray?.[f[0]],live=ok&&isT&&!t&&cur===f&&!(f[0]==='fajr'&&h>=T.sun),b=el('button','pill'+(t?' done':'')+(live?' now':'')),mid=el('span'),chip=el('span','go',t?'Undo':'I prayed');
+    mid.append(el('b',null,f[1]+' · '+f[2]),el('small',null,(ok?hm(D[f[0]]):'')+(t?(ok?' · ':'')+'prayed 🤍':live?' · it is time now':'')));
+    b.append(el('span','ic',t?'⭐':f[3]),mid,chip);b.onclick=e=>tapPray(f,t,e);list.append(b);
+  });
+  $('pHint').textContent=!isT?'You are looking at '+nice(prayDay)+'. Tap Today to come back.':ok&&h<T.fajr?'Prayed Isha after midnight? Tap yesterday above to tick it there.':'';
+  const g=golden(),lm=$('lamps');lm.textContent='';
+  for(let i=0;i<7;i++){lm.insertAdjacentHTML('beforeend','<svg viewBox="0 0 30 52"'+(i<g.run?' class="on"':'')+'><path d="M15 0V7" stroke="#b9802a" stroke-width="2"/><path d="M8 14Q15 2 22 14z" fill="#e8a92c"/><path d="M6 14H24L27 34L20 44H10L3 34z" fill="#ffd25e" stroke="#b9802a"/><path d="M15 18Q22 28 15 38Q8 28 15 18z" fill="#fff6d0"/><path d="M10 44H20L22 50H8z" fill="#e8a92c"/></svg>')}
+  $('goldT').textContent=g.run+' of 7 days'+(g.weeks?' · 🏆 '+g.weeks+(g.weeks===1?' golden week won':' golden weeks won'):g.run?'. Keep going, Weza!':'. Your first lantern lights up when you pray all five in a day.');
+  $('excuse').textContent=r.excused?'Undo: '+(isT?'today':nice(prayDay))+' is excused':(isT?'I am excused today':'I was excused on '+nice(prayDay));
+  $('city').value=CITIES[S.settings.city]?S.settings.city:'Cairo';
+  $('cityN').textContent=ok?'Times follow the Egyptian method and can differ by a minute or two. If the azan near you is different, follow the azan.':'Times here are only for Egypt, so they are hidden while your phone is in another time zone.';
+}
+function tapPray(f,t,e){
+  const btn=e.currentTarget.getBoundingClientRect();
+  if(t){if(e.target.classList.contains('go')){editDay(prayDay,r=>{r.pray={...r.pray};delete r.pray[f[0]]});toast(f[1]+' unticked')}else toast('Already ticked. May Allah accept it 🤍');return}
+  const w=golden().weeks;
+  editDay(prayDay,r=>{r.pray={...r.pray,[f[0]]:1}});
+  const won=golden().weeks>w,all=prayed(rec(prayDay))===5;
+  sparks(btn.left+btn.width/2,btn.top+20,won?36:all?22:8);
+  toast(won?'🏆 Golden week! You won 200 XP and 30 stars. Masha’Allah, Weza! 🌟':all?'All five prayers! +15 XP. May Allah accept them 🤍':'Taqabbal Allah 🤲 +5 XP');
+}
+Object.keys(CITIES).forEach(c=>$('city').append(new Option(c,c)));
+$('city').onchange=()=>setS('city',$('city').value);
+$('excuse').onclick=()=>{const was=rec(prayDay).excused;editDay(prayDay,r=>{if(was)delete r.excused;else r.excused=true});toast(was?'Changed back':'Rest well. Your golden week is waiting for you 🌸')};
+setInterval(()=>document.body.classList.contains('p')&&pray(),30000);
 $('rwAdd').onclick=()=>{
   const name=$('rwName').value.trim(),cost=Math.round(+$('rwCost').value);
   if(!name||!(cost>0))return toast('Write the reward and how many stars it costs');
@@ -1034,8 +1135,8 @@ function show(v){
   if(v){sig='';build();size();const n=performance.now();starAt=n+6000;idle=0;const h=new Date().getHours();say((h<12?'Good morning':h<18?'Hello':'Good evening')+', Weza! Welcome to your garden 🌸')}
   run();
 }
-function go(t){document.body.classList.toggle('h',t==='C');show(t==='B');for(const n of 'ABC')$('tab'+n).setAttribute('aria-pressed',n===t)}
-for(const n of 'ABC')$('tab'+n).onclick=()=>go(n);
+function go(t){document.body.classList.toggle('h',t==='C');document.body.classList.toggle('p',t==='D');if(t==='D'){prayDay=today;pray()}show(t==='B');for(const n of 'ABCD')$('tab'+n).setAttribute('aria-pressed',n===t)}
+for(const n of 'ABCD')$('tab'+n).onclick=()=>go(n);
 document.addEventListener('visibilitychange',()=>{held=0;run()});addEventListener('resize',()=>open&&size());
 setInterval(()=>open&&build(),1000);
 let down=false;const goTo=e=>{target=clampX((e.clientX-scene.getBoundingClientRect().left)/sc+cam)};
