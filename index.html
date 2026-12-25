@@ -174,9 +174,9 @@ h2{font-size:20px;font-weight:600;margin-bottom:10px}
 <p id="info">⭐ all done · 🌸 some done. Tap a day to see it.</p>
 </section>
 <section class="box" id="remind">
-<h2>⏰ Ring me for my pills</h2>
-<p>Adds a daily alert to your calendar after breakfast (9:30) and after lunch (3:30).</p>
-<p style="margin-top:10px"><a href="reminders.ics" style="display:inline-block;background:#ff7eb6;color:#4a1233;border-radius:20px;padding:10px 16px;font-weight:600;text-decoration:none">Add reminders</a></p>
+<h2>⏰ Remind me about Diflucan</h2>
+<p>Adds an alert to your calendar every Thursday at 4:00 PM.</p>
+<p style="margin-top:10px"><a href="reminders.ics" style="display:inline-block;background:#ff7eb6;color:#4a1233;border-radius:20px;padding:10px 16px;font-weight:600;text-decoration:none">Add reminder</a></p>
 </section>
 <details class="box" id="backup">
 <summary>💾 Back up my records</summary>
@@ -336,21 +336,23 @@ function push(id){
    .catch(()=>$('saved').textContent='Saved on this device only (online save failed)');
 }
 function save(k){local();push(k==='settings'?k:'day-'+k)}
+// Diflucan is on Thursday unless she picks another day
+const weekDay=()=>S.settings.day??4;
+const weekStart=()=>S.settings.day==null&&(S.settings.start||'')<'2026-12-25'?'2026-12-25':S.settings.start;
 function weekly(){
-  const now=new Date(),wd=S.settings.day;
+  const now=new Date(),wd=weekDay();
   let last=null;
   for(let i=0;i<7;i++){const k=key(back(now,i));if(rec(k).doses.difl){last=back(now,i);break}}
-  if(wd==null)return{state:'setup'};
   if(rec(today).doses.difl)return{state:'done'};
   if(last)return{state:'wait',text:'Taken on '+DAYS[last.getDay()]+'. Next: '+DAYS[wd]};
   const since=(now.getDay()-wd+7)%7;
   if(since===0)return{state:'due'};
-  if(S.settings.start&&key(back(now,since))>=S.settings.start)return{state:'missed'};
+  if(weekStart()&&key(back(now,since))>=weekStart())return{state:'missed'};
   return{state:'wait',text:'Next: '+DAYS[wd]};
 }
 function needed(){
   const w=weekly().state;
-  return PILLS.filter(p=>!p.weekly||w==='due'||(w==='done'&&new Date().getDay()===S.settings.day)).map(p=>p.id);
+  return PILLS.filter(p=>!p.weekly||w==='due'||(w==='done'&&new Date().getDay()===weekDay())).map(p=>p.id);
 }
 const isFull=r=>r.need&&r.need.every(i=>r.doses[i]);
 function edit(fn){
@@ -406,7 +408,7 @@ function tapPill(p,ev){
     else toast(p.care?'Already done at '+t+' 💗':'Already taken at '+t+'. No need to take it again 💗');
     return;
   }
-  if(p.weekly&&!['due','missed'].includes(weekly().state))return toast(S.settings.day==null?'Choose your Diflucan day first 🗓️':'Not today, princess 🌙');
+  if(p.weekly&&!['due','missed'].includes(weekly().state))return toast('Not today, princess 🌙');
   const box=ev.currentTarget.getBoundingClientRect();
   const time=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   edit(r=>r.doses[p.id]=time);
@@ -421,19 +423,18 @@ function render(){
   for(const p of PILLS){
     if(p.g!==g){g=p.g;box.append(el('h3','group',g));
       if(p.weekly){const row=el('div');row.id='dayRow';const sel=el('select');sel.id='daySel';
-        sel.append(new Option('Choose…',''));DAYS.forEach((d,i)=>sel.append(new Option(d,i)));
-        sel.value=S.settings.day??'';
-        sel.onchange=()=>{S.settings.day=sel.value===''?null:+sel.value;S.settings.start=today;save('settings');if(S.days[today]){S.days[today].need=needed();save(today)}render()};
+        DAYS.forEach((d,i)=>sel.append(new Option(d,i)));
+        sel.value=weekDay();
+        sel.onchange=()=>{S.settings.day=+sel.value;S.settings.start=today;save('settings');if(S.days[today]){S.days[today].need=needed();save(today)}render()};
         const l=el('label',null,'My day is');l.htmlFor='daySel';row.append(l,sel);box.append(row)}}
     const t=r.doses[p.id];
     const b=el('button','pill'+(t?' done':''));
     let sub=p.d,go=t?'Undo':p.care?'Done':'Take';
     if(t)sub+=(p.care?' · done at ':' · taken at ')+t;
     else if(p.weekly){
-      if(w.state==='setup'){sub+=' · choose your day above';go='—'}
       if(w.state==='wait'){sub+=' · '+w.text;go='🌙'}
-      if(w.state==='missed')sub+=' · missed '+DAYS[S.settings.day]+'. Ask your doctor or pharmacist before taking it late';
-      if(go==='—'||go==='🌙')b.setAttribute('aria-disabled','true');
+      if(w.state==='missed')sub+=' · missed '+DAYS[weekDay()]+'. Ask your doctor or pharmacist before taking it late';
+      if(go==='🌙')b.setAttribute('aria-disabled','true');
     }
     const mid=el('span');mid.append(el('b',null,p.n),el('small',null,sub));
     const chip=el('span','go',go);if(t)chip.dataset.undo=1;
@@ -777,7 +778,9 @@ function health(){
   if(since>=90)t+=' It has been 90 days or more, so please talk to your doctor.';else if(rc.length>1&&rc.filter(c=>c<21||c>35).length>1)t+=' Some cycles were shorter than 21 or longer than 35 days, which is worth telling your doctor.';
   $('pdN').textContent=t;
   const v=visits(),al=$('apL');al.textContent='';v.forEach(x=>al.append(rowDel(x.who+' · '+whenIs(x),()=>setS('visits',S.settings.visits.filter((_,i)=>i!==x.i)))));
-  const near=v.find(x=>gap(today,x.d)<=2);$('soon').hidden=!near;if(near)$('soon').textContent='👩‍⚕️ '+near.who+' '+whenIs(near)+'. Your summary is ready in Health.';
+  const near=v.find(x=>gap(today,x.d)<=2);const due=weekly().state==='due',nt=[];
+  if(due)nt.push('🔮 Today is your Diflucan day.');if(near)nt.push('👩‍⚕️ '+near.who+' '+whenIs(near)+'. Your summary is ready in Health.');
+  $('soon').hidden=!nt.length;$('soon').textContent=nt.join(' ');
   const ql=$('quL');ql.textContent='';(S.settings.questions||[]).forEach((x,i)=>{const row=rowDel(x.q,()=>setS('questions',S.settings.questions.filter((_,j)=>j!==i))),c=el('button',null,x.done?'✅':'⬜');c.setAttribute('aria-label',(x.done?'Asked: ':'Not asked yet: ')+x.q);c.onclick=()=>setS('questions',S.settings.questions.map((y,j)=>j===i?{...y,done:!y.done}:y));row.prepend(c);row.children[1].style.flex=1;ql.append(row)});
   if(!sumEdited)$('smT').value=summary();
 }
